@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project</title>
+<style>
+:root{
+  --paper:#f7f6f1;
+  --ink:#111;
+  --muted:#4d4d4d;
+  --line:#111;
+  --accent:#0b57d0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:ui-sans-serif,system-ui;
+}
+.wrap{
+  max-width:1100px;
+  margin:0 auto;
+  padding:40px 20px;
+  display:grid;
+  gap:40px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  border-bottom:2px solid var(--line);
+  padding-bottom:14px;
+}
+h1{
+  margin:0;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+a{
+  text-decoration:none;
+  color:var(--accent);
+  font-size:14px;
+  text-transform:uppercase;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.card{
+  border:2px solid var(--line);
+  padding:12px;
+}
+img{
+  width:100%;
+  display:block;
+  border:2px solid var(--line);
+}
+.meta{
+  font-size:13px;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 id="title">Project</h1>
+  <a href="index.html">← Terug</a>
+</header>
+
+<div id="root"></div>
+
+</div>
+
+<script>
+const projects = [
+  {
+    id: 1,
+    title: "Magic Circle",
+    year: "2024",
+    excerpt: "Korte samenvatting van Magic Circle.",
+    description: "Langere projectbeschrijving van Magic Circle.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-01.svg"
+  },
+  {
+    id: 2,
+    title: "Swampcollective",
+    year: "2025",
+    excerpt: "Korte samenvatting van Swampcollective.",
+    description: "Langere projectbeschrijving van Swampcollective.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-02.svg"
+  },
+  {
+    id: 3,
+    title: "TOCA Dome Studies",
+    year: "2025",
+    excerpt: "Korte samenvatting van TOCA Dome Studies.",
+    description: "Langere projectbeschrijving van TOCA Dome Studies.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-03.svg"
+  },
+  {
+    id: 4,
+    title: "Theatre // Tussen de Schuifdeuren",
+    year: "2025",
+    excerpt: "Korte samenvatting van Theatre // Tussen de Schuifdeuren.",
+    description: "Langere projectbeschrijving van Theatre // Tussen de Schuifdeuren.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-04.svg"
+  },
+  {
+    id: 5,
+    title: "Ritueel en Ruimte",
+    year: "2021",
+    excerpt: "Korte samenvatting van Ritueel en Ruimte.",
+    description: "Langere projectbeschrijving van Ritueel en Ruimte.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-05.svg"
+  },
+  {
+    id: 6,
+    title: "Voku Vrijland",
+    year: "2024",
+    excerpt: "Korte samenvatting van Voku Vrijland.",
+    description: "Langere projectbeschrijving van Voku Vrijland.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-06.svg"
+  },
+  {
+    id: 7,
+    title: "Cinema IJburg",
+    year: "2023",
+    excerpt: "Korte samenvatting van Cinema IJburg.",
+    description: "Langere projectbeschrijving van Cinema IJburg.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-07.svg"
+  },
+  {
+    id: 8,
+    title: "Ministerie van de Toekomst",
+    year: "2022",
+    excerpt: "Korte samenvatting van Ministerie van de Toekomst.",
+    description: "Langere projectbeschrijving van Ministerie van de Toekomst.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-08.svg"
+  },
+  {
+    id: 9,
+    title: "Collectieve Schilderingen",
+    year: "2025",
+    excerpt: "Korte samenvatting van Collectieve Schilderingen.",
+    description: "Langere projectbeschrijving van Collectieve Schilderingen.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-09.svg"
+  },
+  {
+    id: 10,
+    title: "The Church of the Numen",
+    year: "2025",
+    excerpt: "Korte samenvatting van The Church of the Numen.",
+    description: "Langere projectbeschrijving van The Church of the Numen.\n\nHier kun je meerdere alinea’s schrijven.",
+    image: "images/project-10.svg"
+  },
+];
+
+const params = new URLSearchParams(location.search);
+const id = Number(params.get("id"));
+const project = projects.find(p=>p.id===id);
+const root = document.getElementById("root");
+
+if(!project){
+  root.innerHTML="<div class='card'>Project niet gevonden.</div>";
+} else {
+  document.getElementById("title").textContent = project.title;
+  root.innerHTML = `
+    <div class="card">
+      <img src="${project.image}" alt="${project.title}">
+      <h2>${project.title}</h2>
+      <div class="meta">${project.year} • ${project.excerpt}</div>
+      <p>${project.description.replace(/\n/g,"<br><br>")}</p>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
